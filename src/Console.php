@@ -98,7 +98,13 @@ final class Console
      */
     public function getNumberOfColumns(): int
     {
-        if (!$this->isInteractive(defined('STDIN') ? STDIN : self::STDIN)) {
+        $stdin = self::STDIN;
+
+        if (defined('STDIN')) {
+            $stdin = STDIN;
+        }
+
+        if (!$this->isInteractive($stdin)) {
             return 80;
         }
 
